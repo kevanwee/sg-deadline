@@ -22,13 +22,14 @@ def test_compute_matches_engine_and_flags_unverified_inputs():
     assert out["result_date"] == "2026-04-06"
     assert out["rule"] == {
         "id": "sg.roc2021.defence",
-        "source": "Rules of Court 2021, O 6 r 7",
-        "verified": False,
+        "source": "Rules of Court 2021, O 6 r 7(1)",
+        "verified": True,
     }
     assert any("DEADLINE: 2026-04-06" in line for line in out["trace"])
     assert {"year": 2026, "verified": False} in out["calendar"]["years"]
+    _, out = run("compute", "sg.roc2021.reply", "2026-03-13")
     assert any(
-        "UNVERIFIED" in item for item in out["limitations"]
+        "sg.roc2021.reply is marked UNVERIFIED" in item for item in out["limitations"]
     )  # unverified rule must be disclosed
 
 

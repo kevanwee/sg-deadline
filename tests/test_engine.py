@@ -119,7 +119,7 @@ def test_trace_has_deadline_and_coverage_lines(cal):
 
 
 def test_unverified_rule_emits_warning(cal, rules):
-    r = compute(rules["sg.roc2021.defence"], date(2026, 3, 2), cal)
+    r = compute(rules["sg.roc2021.reply"], date(2026, 3, 2), cal)
     assert r.warnings and "UNVERIFIED" in r.warnings[0]
 
 
@@ -127,6 +127,22 @@ def test_all_bundled_rules_load_and_compute(cal, rules):
     assert len(rules) >= 8
     for rule in rules.values():
         compute(rule, date(2026, 6, 15), cal)
+
+
+# Statement of claim served Thu 5 Mar 2026. All four last days are ordinary working days.
+@pytest.mark.parametrize("rule_id, source, expected", [
+    ("notice-intention-contest", "O 6 r 6(1)", date(2026, 3, 19)),      # 5 + 14 = Thu 19 Mar
+    ("notice-intention-contest-oos", "O 6 r 6(2)", date(2026, 3, 26)),  # 5 + 21 = Thu 26 Mar
+    ("defence", "O 6 r 7(1)", date(2026, 3, 26)),                       # 5 + 21 = Thu 26 Mar
+    ("defence-oos", "O 6 r 7(2)", date(2026, 4, 9)),                    # 5 + 35 = Thu 9 Apr
+])
+def test_rules_checked_against_sso(cal, rules, rule_id, source, expected):
+    rule = rules[f"sg.roc2021.{rule_id}"]
+    assert rule.verified and rule.source == f"Rules of Court 2021, {source}"
+    assert any("Checked against SSO" in note for note in rule.notes)
+    r = compute(rule, date(2026, 3, 5), cal)
+    assert r.deadline == expected
+    assert not any("is marked UNVERIFIED" in w for w in r.warnings)
 
 
 # -- Notice of intention to contest: O 6 r 6(1), as quoted in [2023] SGHCR 8, runs from
