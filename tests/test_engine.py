@@ -6,7 +6,16 @@ from datetime import date
 
 import pytest
 
-from sg_deadline import Direction, HolidayDataMissingError, Period, RollDirection, Rule, compute
+from sg_deadline import (
+    Calendar,
+    Direction,
+    HolidayDataMissingError,
+    Period,
+    RollDirection,
+    Rule,
+    compute,
+)
+from sg_deadline.calendar import HolidayYear
 
 
 def mk(period, *, direction=Direction.AFTER, clear_days=False, roll=RollDirection.AUTO,
@@ -118,3 +127,26 @@ def test_all_bundled_rules_load_and_compute(cal, rules):
     assert len(rules) >= 8
     for rule in rules.values():
         compute(rule, date(2026, 6, 15), cal)
+
+
+# -- Notice of intention to contest: O 6 r 6(1), as quoted in [2023] SGHCR 8, runs from
+#    service of the STATEMENT OF CLAIM, which can be later than service of the originating claim
+
+
+@pytest.mark.parametrize("rule_id", ["sg.roc2021.notice-intention-contest",
+                                     "sg.roc2021.notice-intention-contest-oos"])
+def test_notice_of_intention_rule_names_the_right_provision_and_trigger(rules, rule_id):
+    rule = rules[rule_id]
+    assert rule.source.startswith("Rules of Court 2021, O 6 r 6")
+    notes = " ".join(rule.notes)
+    assert "service of the statement of claim" in notes
+    assert "service of the originating claim" not in notes
+
+
+def test_notice_of_intention_matches_date_held_in_2023_sghcr_8(rules):
+    # Served 16 Jan 2023 (originating claim with statement of claim); the court held that the
+    # notice was due by 30 Jan 2023. 16 + 14 = Mon 30 Jan, a working day.
+    cal = Calendar("SG", {2023: HolidayYear(2023, {}, source="none needed", retrieved="n/a",
+                                            verified=False)})
+    r = compute(rules["sg.roc2021.notice-intention-contest"], date(2023, 1, 16), cal)
+    assert r.deadline == date(2023, 1, 30)

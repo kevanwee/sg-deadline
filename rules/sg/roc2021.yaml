@@ -27,23 +27,27 @@ rules:
       - "Confirm period and whether an extension was granted; extensions alter the trigger."
 
   - id: sg.roc2021.notice-intention-contest
-    source: "Rules of Court 2021, O 6 r 5"
+    source: "Rules of Court 2021, O 6 r 6(1)"
     description: "Defendant to file notice of intention to contest or not contest (served in Singapore)"
     period: { days: 14 }
     direction: after
     verified: false
     tags: [defence, pleadings]
     notes:
-      - "Trigger is the date of service of the originating claim."
+      - "Trigger is the date of service of the statement of claim, which may be later than the originating claim itself."
+      - "O 6 r 6(1) is quoted in [2023] SGHCR 8. Not yet checked against the current text on SSO."
       - "A longer period applies where served out of Singapore; use the -oos rule."
 
   - id: sg.roc2021.notice-intention-contest-oos
-    source: "Rules of Court 2021, O 6 r 5"
+    source: "Rules of Court 2021, O 6 r 6"
     description: "Notice of intention to contest or not contest (served out of Singapore)"
     period: { days: 21 }
     direction: after
     verified: false
     tags: [defence, pleadings, out-of-jurisdiction]
+    notes:
+      - "Trigger is the date of service of the statement of claim out of Singapore."
+      - "Period and trigger follow the note to Form 10, quoted in [2023] SGHCR 8. Not yet checked against the current text on SSO."
 
   - id: sg.roc2021.defence
     source: "Rules of Court 2021, O 6 r 7"
