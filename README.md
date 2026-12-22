@@ -10,7 +10,7 @@ assistants can *call* the arithmetic instead of attempting it.
 $ sg-deadline compute sg.roc2021.defence 2026-03-13
 
 rule sg.roc2021.defence: Defence to be filed and served (statement of claim served in Singapore)
-source: Rules of Court 2021, O 6 r 7
+source: Rules of Court 2021, O 6 r 7(1)
 trigger date: 2026-03-13 (Fri)
 period: 21 days, direction: after
 calendar-day count: 2026-03-13 (Fri) + 21 days = 2026-04-03 (Fri)
@@ -114,13 +114,14 @@ print("\n".join(result.trace))
 ```yaml
 # rules/sg/roc2021.yaml
 - id: sg.roc2021.defence
-  source: "Rules of Court 2021, O 6 r 7"
+  source: "Rules of Court 2021, O 6 r 7(1)"
   description: "Defence to be filed and served"
   period: { days: 21 }
   direction: after
-  verified: false
+  verified: true
   notes:
     - "Trigger is the date of service of the statement of claim."
+    - 'Checked against SSO, version current as at 23 Dec 2026: ...'
 ```
 
 Adding a rule is a YAML edit and a golden test. It never requires a Python change.
@@ -131,7 +132,8 @@ recorded the check in `notes`. Unverified rules still compute, but emit a warnin
 returned to the caller and printed to stderr. **Do not flip `verified` to `true` in a PR
 without citing what you checked and when.**
 
-> **Everything bundled in v0.1.0 is currently unverified.** Progress is tracked in
+> **Most of what is bundled is still unverified.** Only O 6 r 6(1) and (2) (notice of intention to
+> contest) and O 6 r 7(1) and (2) (defence) have been checked, as at 23 December 2026. Progress is tracked in
 > [#1](https://github.com/kevanwee/sg-deadline/issues/1), which lists every rule, the
 > provision to check it against, and the two conventions (backward roll for `before`
 > periods, the limitation anniversary rule) that need a decision rather than a lookup.

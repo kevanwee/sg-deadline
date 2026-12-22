@@ -31,41 +31,47 @@ rules:
     description: "Defendant to file notice of intention to contest or not contest (served in Singapore)"
     period: { days: 14 }
     direction: after
-    verified: false
+    verified: true
     tags: [defence, pleadings]
     notes:
       - "Trigger is the date of service of the statement of claim, which may be later than the originating claim itself."
-      - "O 6 r 6(1) is quoted in [2023] SGHCR 8. Not yet checked against the current text on SSO."
+      - "O 6 r 6(1) is quoted in [2023] SGHCR 8."
       - "A longer period applies where served out of Singapore; use the -oos rule."
+      - 'Checked against SSO, version current as at 23 Dec 2026: O 6 r 6(1): "A defendant who is served an originating claim in Singapore must file and serve a notice of intention to contest or not contest within 14 days after the statement of claim is served on the defendant."'
 
   - id: sg.roc2021.notice-intention-contest-oos
-    source: "Rules of Court 2021, O 6 r 6"
+    source: "Rules of Court 2021, O 6 r 6(2)"
     description: "Notice of intention to contest or not contest (served out of Singapore)"
     period: { days: 21 }
     direction: after
-    verified: false
+    verified: true
     tags: [defence, pleadings, out-of-jurisdiction]
     notes:
       - "Trigger is the date of service of the statement of claim out of Singapore."
-      - "Period and trigger follow the note to Form 10, quoted in [2023] SGHCR 8. Not yet checked against the current text on SSO."
+      - "Period and trigger follow the note to Form 10, quoted in [2023] SGHCR 8."
+      - 'Checked against SSO, version current as at 23 Dec 2026: O 6 r 6(2): "A defendant who is served out of Singapore must file and serve such a notice within 21 days after the statement of claim is served on the defendant."'
 
   - id: sg.roc2021.defence
-    source: "Rules of Court 2021, O 6 r 7"
+    source: "Rules of Court 2021, O 6 r 7(1)"
     description: "Defence to be filed and served (statement of claim served in Singapore)"
     period: { days: 21 }
     direction: after
-    verified: false
+    verified: true
     tags: [defence, pleadings]
     notes:
       - "Trigger is the date of service of the statement of claim."
+      - 'Checked against SSO, version current as at 23 Dec 2026: O 6 r 7(1): "A defendant who is served in Singapore must file and serve a defence to the originating claim within 21 days after the statement of claim is served on the defendant."'
 
   - id: sg.roc2021.defence-oos
-    source: "Rules of Court 2021, O 6 r 7"
+    source: "Rules of Court 2021, O 6 r 7(2)"
     description: "Defence to be filed and served (statement of claim served out of Singapore)"
     period: { weeks: 5 }
     direction: after
-    verified: false
+    verified: true
     tags: [defence, pleadings, out-of-jurisdiction]
+    notes:
+      - "Trigger is the date of service of the statement of claim."
+      - 'Checked against SSO, version current as at 23 Dec 2026: O 6 r 7(2): "A defendant who is served out of Singapore must file and serve a defence to the originating claim within 5 weeks after the statement of claim is served on the defendant."'
 
   - id: sg.roc2021.reply
     source: "Rules of Court 2021, O 6 r 8"
