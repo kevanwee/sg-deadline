@@ -1,0 +1,10 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "sg-deadline",
+  "description": "Compute Singapore procedural, limitation and deemed-receipt dates with a derivation.",
+  "author": {
+    "name": "Kevan Wee"
+  },
+  "repository": "https://github.com/kevanwee/sg-deadline",
+  "license": "MIT"
+}
