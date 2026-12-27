@@ -3,6 +3,8 @@
 Deterministic legal deadline computation for Singapore. Rules are data, every answer comes
 with a derivation trace, and the engine refuses to guess when it lacks holiday data.
 
+Part of [somnoire](https://github.com/kevanwee/somnoire), a stack of skills for legal professionals.
+
 Count a deadline and see each step: <https://kevanwee.github.io/sg-deadline/>
 
 Ships as a Python library, a CLI, and an [MCP](https://modelcontextprotocol.io) server so AI
