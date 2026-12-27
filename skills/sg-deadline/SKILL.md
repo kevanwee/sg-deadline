@@ -57,7 +57,12 @@ holiday years touched with their verification status, the engine revision, and l
 Exit code 3 means holiday data needed for the computation is missing: report that the
 date cannot be computed, and do not assume there are no holidays.
 
-Report the date with its trace. Lead with any limitation: an unverified rule or holiday year
+Report the date with its trace. Beside the date, name the event the rule counts from and the
+fact you used for it. If the user gave the date of a different event, say what you assumed and
+what changes if it is wrong. For example, a notice of intention to contest counts from service
+of the statement of claim, so say that you assumed it was served with the originating claim.
+
+Lead with any limitation: an unverified rule or holiday year
 must be checked against Singapore Statutes Online or the gazetted holiday list before the date
 is relied upon. A limitation date is the last day to commence proceedings and is not rolled
 forward to a working day; say so where it falls on a non-working day.
